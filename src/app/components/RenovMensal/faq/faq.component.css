@@ -1,0 +1,45 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+ 
+po-menu {
+  background-color: #003366 !important;
+  color: #fff !important;
+}
+ 
+po-card {
+  margin: 10px;
+  cursor: pointer;
+}
+ 
+.search-container {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+ 
+.search-input {
+  flex: 1;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+ 
+.search-btn {
+  background: #003366;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+.search-btn:hover {
+  background: #0055aa;
+}
+ 
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}

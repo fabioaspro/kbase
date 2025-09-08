@@ -1,0 +1,10 @@
+<po-page-default p-title="FAQ - Problemas e Respostas">
+  <po-accordion>
+    <po-accordion-item
+      *ngFor="let faq of faqs"
+      [p-label]="faq.pergunta">
+      <p>{{ faq.resposta }}</p>
+      <img *ngIf="faq.imagem" [src]="faq.imagem" style="max-width: 100%; margin-top: 8px;">
+    </po-accordion-item>
+  </po-accordion>
+</po-page-default>
