@@ -1,0 +1,22 @@
+<po-page-default [p-breadcrumb]="breadcrumb" p-title="Documentação">
+  <div class="doc-container">
+    <p class="subtitle">Selecione uma área para visualizar os documentos disponíveis</p>
+
+    <div class="cards-container">
+      <div class="card" (click)="navigate('RenovMensalEscopo')">
+        <po-icon p-icon="po-icon-chat" class="icon blue"></po-icon>
+        <span>Auto Atendimento</span>
+      </div>
+
+      <div class="card" (click)="navigate('pedidos')">
+        <po-icon p-icon="po-icon-document-filled" class="icon green"></po-icon>
+        <span>Pedidos</span>
+      </div>
+
+      <div class="card" (click)="navigate('integracoes')">
+        <po-icon p-icon="po-icon-share" class="icon purple"></po-icon>
+        <span>Integrações</span>
+      </div>
+    </div>
+  </div>
+</po-page-default>

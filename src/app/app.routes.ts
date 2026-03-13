@@ -1,10 +1,12 @@
-
-
 import { Routes } from "@angular/router";
 
 export const routes: Routes=[
-    {path: '', redirectTo: '/home', pathMatch: 'full'},
-    {path:'home',        loadComponent:()=> import('../app/components/home/home.component').then(c=>c.HomeComponent)},
+    {path:'', redirectTo: '/home', pathMatch: 'full'},
+    {path:'home',         loadComponent:()=> import('../app/components/home/home.component').then(c=>c.HomeComponent)},
+    {path:'documentacao', loadComponent:()=> import('../app/components/documentacao/documentacao.component').then(c=>c.DocumentacaoComponent)},
+
+
+
 
     //AutoAtendimento
     {path:'AutoAtendimentoEscopo',      loadComponent:()=> import('./components/AutoAtendimento/escopo/escopo.component').then(c=>c.EscopoComponent)},

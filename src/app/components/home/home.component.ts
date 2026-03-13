@@ -1,5 +1,5 @@
-import { ChangeDetectorRef, Component, ElementRef, OnInit, ViewChild, inject, signal } from '@angular/core';
-import { PoMenuItem, PoModalAction, PoModalComponent, PoPageAction, PoRadioGroupOption, PoStepperComponent, PoTableAction, PoTableColumn, PoTableComponent, PoNotificationService, PoDialogService, PoNotification, PoButtonComponent, PoLoadingModule, PoStepperModule, PoWidgetModule, PoDividerModule, PoFieldModule, PoIconModule, PoTableModule, PoButtonModule, PoTooltipModule, PoRadioGroupModule, PoModalModule, PoModule } from '@po-ui/ng-components';
+import { ChangeDetectorRef, Component, ElementRef, OnInit, ViewChild, inject, signal, NgModule, viewChild } from '@angular/core';
+import { PoMenuItem, PoModalAction, PoModalComponent, PoPageAction, PoRadioGroupOption, PoStepperComponent, PoTableAction, PoTableColumn, PoTableComponent, PoNotificationService, PoDialogService, PoNotification, PoButtonComponent, PoLoadingModule, PoStepperModule, PoWidgetModule, PoDividerModule, PoFieldModule, PoIconModule, PoTableModule, PoButtonModule, PoTooltipModule, PoRadioGroupModule, PoModalModule, PoModule, PoPageModule } from '@po-ui/ng-components';
 import { TotvsService } from '../../services/totvs-service.service';
 import { catchError, delay, elementAt, interval, Subscription } from 'rxjs';
 import { FormsModule } from '@angular/forms';
@@ -9,7 +9,8 @@ import { TotvsService46 } from '../../services/totvs-service-46.service';
 //import { BtnDownloadComponent } from '../btn-download/btn-download.component';
 import { NgClass, NgIf } from '@angular/common';
 import { environment } from '../../environments/environment.prod';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 //import { RpwComponent } from '../rpw/rpw.component';
 
 @Component({
@@ -19,6 +20,7 @@ import { RouterLink } from '@angular/router';
     standalone: true,
     imports: [
     PoLoadingModule,
+    PoModule,
     PoStepperModule,
     PoWidgetModule,
     PoDividerModule,
@@ -29,10 +31,12 @@ import { RouterLink } from '@angular/router';
     PoButtonModule,
     PoTooltipModule,
     PoRadioGroupModule,
-    PoModalModule]
+    PoModalModule,
+    PoPageModule
+
+]
 })
 export class HomeComponent {
-
 
   //----- Loadings
   loadTela:boolean=false
@@ -41,7 +45,7 @@ export class HomeComponent {
   labelLoadTela:string = ''
   loadTecnico: string = ''
   labelContadores:string[]=['0','0','0','0','0', '0', '0', '0']
-
+  searchText!: string
 
   versao!:string
   alturaStepper:number=window.innerHeight - 250
@@ -49,6 +53,9 @@ export class HomeComponent {
   listaTecnicos!: any[]
 
   @ViewChild('detailsModal', { static: true }) detailsModal: PoModalComponent | undefined;
+  @ViewChild('pdfModal', { static: true }) pdfModal: PoModalComponent | undefined;
+
+  pdfUrl: SafeResourceUrl | undefined
 
   private srvTotvs = inject(TotvsService)
   private srvTotvs46 = inject(TotvsService46)
@@ -87,7 +94,18 @@ export class HomeComponent {
   placeHolderEstabelecimento!: string
   paramsEstab: any=[]
 
+  
+
   private sub!: Subscription;
+  
+  //constructor(private router: Router) {}
+  //constructor(private sanitizer:DomSanitizer) {}
+
+  constructor(
+    private router: Router,
+    private sanitizer:DomSanitizer
+  ){}
+    
 
   //--------- Opcoes Page Dinamic (ExtraKit - Resumo)
   opcoesGridPagto: Array<any> = [
@@ -95,6 +113,14 @@ export class HomeComponent {
   ]
 
   public onDeletarRegistroPagto(obj:any){}
+
+  
+
+  openPDF(){
+    const fileUrl = 'assets/docs/DNBR030RenovMensal.pdf'
+    this.pdfUrl = this.sanitizer.bypassSecurityTrustResourceUrl(fileUrl);
+    this.pdfModal?.open();
+  }
 
   ngOnInit(): void {
     //versao
@@ -127,6 +153,10 @@ export class HomeComponent {
       error: (e) => {console.log('fas:',e)
         return}
     })
+  }
+
+  navigate(route: string) {
+    this.router.navigate([`/${route}`]);
   }
 
   onEliminarTodosPagamentos(){}

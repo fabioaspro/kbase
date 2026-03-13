@@ -1,0 +1,73 @@
+.doc-container {
+  padding: 20px;
+}
+
+.subtitle {
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: flex-start;
+}
+
+.card {
+  width: 320px; /* Mesmo tamanho da primeira página */
+  height: 320px;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  text-align: center;
+  padding: 20px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.card:hover {
+  transform: translateY(-6px) scale(1.05);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+  animation: pulse 1s infinite;
+}
+
+.icon {
+  font-size: 56px;
+  margin-bottom: 12px;
+}
+
+.icon.blue {
+  color: #0046ad;
+}
+
+.icon.green {
+  color: #00995d;
+}
+
+.icon.purple {
+  color: #6a1b9a;
+}
+
+.card span {
+  font-weight: bold;
+  font-size: 20px;
+}
+
+/* Animação pulse */
+@keyframes pulse {
+  0% {
+    transform: translateY(-6px) scale(1.05);
+  }
+  50% {
+    transform: translateY(-8px) scale(1.08);
+  }
+  100% {
+    transform: translateY(-6px) scale(1.05);
+  }
+}

@@ -2,10 +2,12 @@ import { provideRouter } from '@angular/router';
 
 import { routes } from './app.routes';
 
+
+import { PoHttpRequestModule } from '@po-ui/ng-components';
+
 import { ApplicationConfig, importProvidersFrom, provideZoneChangeDetection } from '@angular/core';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
-import { PoHttpRequestModule } from '@po-ui/ng-components';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -14,5 +16,6 @@ export const appConfig: ApplicationConfig = {
     importProvidersFrom([PoHttpRequestModule]),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideHttpClient(withInterceptorsFromDi())
-  ],  
+  ],
+ 
 };

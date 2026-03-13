@@ -1,0 +1,122 @@
+<div class="sample-container">
+  <po-loading-overlay *ngIf="loadTela===true" [p-text]="labelLoadTela" [p-screen-lock]="true"></po-loading-overlay>
+</div>
+
+      <div class='hero'>
+        <div class='homepage'>
+
+            <po-widget class='po-md-12' [p-height]='6000'>
+              <div class='po-row' style='margin-bottom: 5px;'></div>
+              <div class='po-md-12'>
+
+                  <po-widget class='po-md-12' style='margin-top: 5px;'>
+
+                    <div class='filtros-container' style='margin-left:10px;margin-right: 10px;margin-top: 10px;margin-bottom: 10px;'>
+
+                        <po-combo [ngModel]="codEstabelecimento" 
+                                  (ngModelChange)="codEstabelecimento = $event"
+                          
+                                  (p-change)="onEstabChange($event)" 
+                                  p-clean="true" 
+                                  [p-options]="listaEstabelecimentos"
+                          
+                                  p-label="Estabelecimento" 
+                                  p-icon="bi bi-pin-map" 
+                                  [p-placeholder]="placeHolderEstabelecimento">
+                          <ng-template p-combo-option-template let-option>
+                            <div class="po-row">
+                              <po-icon class="po-sm-2 po-md-3 po-lg-1" p-size="sm" p-icon="bi bi-pin-map"></po-icon>
+                              <div class="po-sm-10 po-md-9 po-lg-11">
+                                <div class="po-font-text-large-bold">{{ option.label }}</div>
+                                <div class="po-font-text-smaller">Filial: {{ option.codFilial }}</div>
+                              </div>
+                            </div>
+                          </ng-template>
+                        </po-combo>
+                        <po-button p-tooltip="Atualizar Dados" p-icon="bi bi-arrow-clockwise"      style="height: 10px;" (click)="onEstabChange(codEstabelecimento)"></po-button>
+                        <po-button p-tooltip="Próximo Passo"   p-icon="bi bi-chevron-double-right" style="height: 10px;"></po-button>
+
+                    </div>
+
+                  </po-widget>
+                  <po-widget class='po-md-12' style='margin-top: 40px;'>
+
+                    <div class='frame-grid-resumo'>
+
+                        <div class="card-container">
+                          <figure class="snip0057 blue">
+                            <figcaption>
+                              <h2 class="blue">Total</h2>
+                              <p>
+                                <b style="font-weight: 800; font-size: 16px;">{{labelContadores[1]}}</b> Técnicos <br>
+                                <b style="font-weight: 800; font-size: 16px;">{{labelContadores[2]}}</b> Transferência <br>
+                                <b style="font-weight: 800; font-size: 16px;">{{labelContadores[3]}}</b> Remessa para Conserto
+                                <br>
+                              </p>
+                            </figcaption>
+                            <div class="image"></div>
+                            <div class="position"><button (click)="onOpenModal('Total')">Visualizar</button></div>
+                          </figure>
+
+                          <figure class="snip0057 blue">
+                            <span class="blue">{{labelContadores[4]}}</span>
+                            <figcaption>
+                              <h2 class="blue">Pendentes </h2>
+                              <p>Disponíveis para Consolidar</p>
+                            </figcaption>
+                            <div class="image"></div>
+                            <div class="position"><button (click)="onOpenModal('Pendentes')">Visualizar</button></div>
+                          </figure>
+
+                          <figure class="snip0057 blue">
+                            <span class="blue">{{labelContadores[5]}}</span>
+                            <figcaption>
+                              <h2 class="blue">Consolidado </h2>
+                              <p>Agrupados esperando faturar</p>
+                            </figcaption>
+                            <div class="image"></div>
+                            <div class="position"><button (click)="onOpenModal('Consolidado')">Visualizar</button></div>
+                          </figure>
+
+                          <figure class="snip0057 grey">
+                            <span class="grey">{{labelContadores[6]}}</span>
+                            <figcaption>
+                              <h2 class="grey">Separados </h2>
+                              <p>Pedidos em Separação</p>
+                            </figcaption>
+                            <div class="image"></div>
+                            <div class="position"><button (click)="onOpenModal('Separados')">Sem dados para Exibir</button>
+                            </div>
+                          </figure>
+
+                          <figure class="snip0057 grey">
+                            <span class="grey">{{labelContadores[7]}}</span>
+                            <figcaption>
+                              <h2 class="grey">Expedidos </h2>
+                              <p>Expedidos <br> <i>Integrados com o GFE</i></p>
+                            </figcaption>
+                            <div class="image"></div>
+                            <div class="position"><button (click)="onOpenModal('Expedidos')">Sem dados para Exibir</button>
+                            </div>
+                          </figure>
+                        </div>
+
+                    </div>
+
+                  </po-widget>
+
+              </div>
+
+              <h5 class='versao'>
+                  <div style='font-size: 8px;'>
+                    Atualizado em: 
+                  </div>
+              </h5>
+
+            </po-widget>
+
+        </div>
+
+      </div>
+
+ 
